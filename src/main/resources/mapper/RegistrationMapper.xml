@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.Clinic.mapper.RegistrationMapper">
+    <select id="selectRegistrationDetail" resultType="com.example.Clinic.vo.RegistrationDetailVO">
+        select  r.reg_id,p.patient_name,d.doctor_name,
+                dept.dept_name,s.workDate,concat(s.start_time,s.end_time) as timeRange,
+                c.name as category_name,
+                r.reg_time,r.status,r.fee
+        from registration r
+        join patient p on p.patient_id=r.patient_id
+        join doctor d on d.doctor_id=r.doctor_id
+        join dept on dept.dept_id=d.dept_id
+        left join schedule s on s.id=r.schedule_id
+        left join reg_category c on c.id=r.category_id
+        order by r.reg_time desc
+    </select>
+
+    <select id="countByDept" resultType="com.example.Clinic.vo.DeptRegCountVO">
+        select dept.dept_name,count(*) as reg_count
+        from registration r
+        join doctor d on d.doctor_id=r.doctor_id
+        join dept on dept.dept_id=d.dept_id
+        group by dept.dept_name
+        order by reg_count desc
+    </select>
+
+</mapper>
+
