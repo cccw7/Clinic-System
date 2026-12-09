@@ -19,7 +19,7 @@ public class ScheduleService {
     }
     public List<Schedule> listByDoctorAndDate(Integer doctorId,String workDate){
         QueryWrapper<Schedule> wrapper=new QueryWrapper<>();
-        wrapper.eq("doctor_id_",doctorId)
+        wrapper.eq("doctor_id",doctorId)
                 .eq("work_date",workDate)
                 .orderByAsc("start_time");
         return scheduleMapper.selectList(wrapper);
