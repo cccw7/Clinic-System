@@ -24,6 +24,14 @@ public class JwtInterceptor implements HandlerInterceptor {
         }
         try{
             jwtUtil.getUsernameFromToken(token);
+            String role=jwtUtil.getRoleFromToken(token);
+            String requestURI=request.getRequestURI();
+            if(requestURI.contains("/schedule")&&!"DOCTOR".equals(role)){
+                response.setStatus(403);
+                response.setContentType("application/json;charset=utf-8");
+                response.getWriter().write("{\"code\":403,\"msg\"权限不足，只有医生可以操作排班！\"}");
+                return false;
+            }
             return true;
         }catch (Exception e){
             response.setStatus(401);

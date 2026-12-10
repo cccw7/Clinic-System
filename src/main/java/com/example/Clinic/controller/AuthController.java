@@ -29,7 +29,7 @@ public class AuthController {
         if(user==null||!user.getPassword().equals(loginUser.getPassword())){
             return Result.error("用户名或密码错误!");
         }
-        String token=jwtUtil.generateToken(user.getUsername());
+        String token=jwtUtil.generateToken(user.getUsername(), user.getRole());
         Map<String,String> data=new HashMap<>();
         data.put("token",token);
         data.put("role",user.getRole());
