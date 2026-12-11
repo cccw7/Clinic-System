@@ -16,5 +16,4 @@ public class Patient {
     private String gender;
     private String phone;
     private LocalDate birthDate;
-    private Integer missCount;
 }
