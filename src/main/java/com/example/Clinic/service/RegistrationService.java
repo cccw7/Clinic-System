@@ -2,9 +2,11 @@ package com.example.Clinic.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.Clinic.dto.RegistrationDTO;
+import com.example.Clinic.entity.Patient;
 import com.example.Clinic.entity.RegCategory;
 import com.example.Clinic.entity.Registration;
 import com.example.Clinic.entity.Schedule;
+import com.example.Clinic.mapper.PatientMapper;
 import com.example.Clinic.mapper.RegCategoryMapper;
 import com.example.Clinic.mapper.RegistrationMapper;
 import com.example.Clinic.mapper.ScheduleMapper;
@@ -25,6 +27,9 @@ public class RegistrationService {
     private ScheduleMapper scheduleMapper;
     @Autowired
     private RegCategoryMapper regCategoryMapper;
+    @Autowired
+    private PatientMapper patientMapper;
+
     @Transactional(rollbackFor = Exception.class)
     public void createRegistration(RegistrationDTO dto){
         RegCategory category=regCategoryMapper.selectById(dto.getCategoryId());
@@ -65,6 +70,13 @@ public class RegistrationService {
         }
         if("已完成".equals(reg.getStatus())||"已取消".equals(reg.getStatus())){
             throw new RuntimeException("该挂号单已结束，无法再次修改状态！");
+        }
+        if("失约".equals(reg.getStatus())){
+            Patient patient=patientMapper.selectById(reg.getPatientId());
+            if(patient!=null){
+                patient.setMissCount(patient.getMissCount()==null?0:patient.getMissCount()+1);
+                patientMapper.updateById(patient);
+            }
         }
         reg.setStatus(status);
         registrationMapper.updateById(reg);
