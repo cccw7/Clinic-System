@@ -1,9 +1,14 @@
 package com.example.Clinic.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.example.Clinic.common.JwtUtil;
 import com.example.Clinic.common.Result;
 import com.example.Clinic.dto.RegistrationDTO;
+import com.example.Clinic.entity.SysUser;
+import com.example.Clinic.mapper.SysUserMapper;
 import com.example.Clinic.service.RegistrationService;
 import com.example.Clinic.vo.RegistrationDetailVO;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -15,6 +20,11 @@ import java.util.List;
 public class RegistrationController {
     @Autowired
     private RegistrationService registrationService;
+    @Autowired
+    private JwtUtil jwtUtil;
+    @Autowired
+    private SysUserMapper sysUserMapper;
+
     @PostMapping("/add")
     public Result<Void> add(@RequestBody @Valid RegistrationDTO dto){
         registrationService.createRegistration(dto);
@@ -26,7 +36,16 @@ public class RegistrationController {
         return Result.success();
     }
     @GetMapping("/list")
-    public Result<List<RegistrationDetailVO>> list(){
-        return Result.success(registrationService.listDetails());
+    public Result<List<RegistrationDetailVO>> list(HttpServletRequest request){
+        String token=request.getHeader("Authorization");
+        String username=jwtUtil.getUsernameFromToken(token);
+        QueryWrapper<SysUser> wrapper=new QueryWrapper<>();
+        wrapper.eq("username",username);
+        SysUser user=sysUserMapper.selectOne(wrapper);
+        Integer patientId=null;
+        if("PATIENT".equals(user.getRole())){
+            patientId=user.getRefId();
+        }
+        return Result.success(registrationService.listDetails(patientId));
     }
 }

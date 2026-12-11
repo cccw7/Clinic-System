@@ -69,7 +69,7 @@ public class RegistrationService {
         reg.setStatus(status);
         registrationMapper.updateById(reg);
     }
-    public List<RegistrationDetailVO> listDetails(){
-        return registrationMapper.selectRegistrationDetail();
+    public List<RegistrationDetailVO> listDetails(Integer patientId){
+        return registrationMapper.selectRegistrationDetail(patientId);
     }
 }
