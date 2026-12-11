@@ -18,18 +18,21 @@ public class PatientController {
         return Result.success(patientService.list(keyword));
     }
     @PostMapping("/add")
-    public Result<String> add(@RequestBody Patient patient){
+    public Result<Void> add(@RequestBody Patient patient){
         patientService.save(patient);
-        return Result.success("添加成功！");
+        return Result.success();
     }
     @PutMapping("/update")
-    public Result<String> update(@RequestBody Patient patient){
+    public Result<Void> update(@RequestBody Patient patient){
+        if(patient.getPatientId()==null){
+            return Result.error("患者ID不能为空");
+        }
         patientService.update(patient);
-        return Result.success("修改成功！");
+        return Result.success();
     }
     @DeleteMapping("/delete{id}")
-    public Result<String> delete(@PathVariable Integer id){
+    public Result<Void> delete(@PathVariable Integer id){
         patientService.delete(id);
-        return Result.success("删除成功！");
+        return Result.success();
     }
 }

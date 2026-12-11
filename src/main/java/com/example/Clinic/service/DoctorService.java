@@ -14,4 +14,7 @@ public class DoctorService {
     public List<Doctor> list(){
         return doctorMapper.selectList(null);
     }
+    public void update(Doctor doctor){
+        doctorMapper.updateById(doctor);
+    }
 }

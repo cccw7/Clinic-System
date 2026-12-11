@@ -13,4 +13,6 @@ public class Doctor {
     private String doctorName;
     private String title;
     private Integer deptId;
+    private String gender;
+    private Integer age;
 }
