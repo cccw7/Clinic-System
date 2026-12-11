@@ -41,10 +41,4 @@ public class ScheduleService {
             scheduleMapper.insert(newSchedule);
         }
     }
-    public void deleteSchedule(Integer id){
-        scheduleMapper.deleteById(id);
-    }
-    public void updateSchedule(Schedule schedule){
-        scheduleMapper.updateById(schedule);
-    }
 }

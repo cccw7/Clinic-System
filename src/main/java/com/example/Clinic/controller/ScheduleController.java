@@ -29,14 +29,4 @@ public class ScheduleController {
         scheduleService.copySchedule(dto.getDoctorId(), dto.getSourceDate(), dto.getTargetDate());
         return Result.success();
     }
-    @DeleteMapping("/delete/{id}")
-    public Result<Void> delete(@PathVariable Integer id){
-        scheduleService.deleteSchedule(id);
-        return Result.success();
-    }
-    @PutMapping("/update")
-    public Result<Void> update(@RequestBody Schedule schedule){
-        scheduleService.updateSchedule(schedule);
-        return Result.success();
-    }
 }
