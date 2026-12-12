@@ -3,7 +3,6 @@ package com.example.Clinic.service;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.Clinic.entity.Schedule;
 import com.example.Clinic.mapper.ScheduleMapper;
-import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,5 +39,11 @@ public class ScheduleService {
             newSchedule.setRemainNum(source.getTotalNum());
             scheduleMapper.insert(newSchedule);
         }
+    }
+    public void deleteSchedule(Integer id){
+        scheduleMapper.deleteById(id);
+    }
+    public void updateSchedule(Schedule schedule){
+        scheduleMapper.updateById(schedule);
     }
 }

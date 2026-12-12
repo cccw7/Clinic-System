@@ -48,4 +48,8 @@ public class RegistrationController {
         }
         return Result.success(registrationService.listDetails(patientId));
     }
+    @GetMapping("/patient/{patientId}")
+    public Result<List<RegistrationDetailVO>> getPatientRegs(@PathVariable Integer patientId){
+        return Result.success(registrationService.listDetails(patientId));
+    }
 }
