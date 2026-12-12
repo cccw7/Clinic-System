@@ -4,7 +4,7 @@
 <mapper namespace="com.example.Clinic.mapper.RegistrationMapper">
     <select id="selectRegistrationDetail" resultType="com.example.Clinic.vo.RegistrationDetailVO">
         select  r.reg_id,p.patient_name,d.doctor_name,
-                dept.dept_name,s.work_date,concat(s.start_time,s.end_time) as timeRange,
+                dept.dept_name,s.work_date,concat(s.start_time,'-',s.end_time) as timeRange,
                 c.name as category_name,
                 r.reg_time,r.status,r.fee
         from registration r

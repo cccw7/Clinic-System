@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public Result<?> handleValidation(MethodArgumentNotValidException e){
+    public Result<Void> handleValidation(MethodArgumentNotValidException e){
         String msg=e.getBindingResult().getFieldErrors()
                 .stream().findFirst().map(FieldError::getDefaultMessage).orElse("参数不合法");
         return Result.error(msg);
@@ -19,7 +19,6 @@ public class GlobalExceptionHandler {
     public Result<Void> handleDuplicate(){
         return Result.error("数据已存在，请勿重复提交");
     }
-
     @ExceptionHandler(DataIntegrityViolationException.class)
     public Result<Void> handleForeignKey(){
         return Result.error("该记录已被业务引用，不能删除");
